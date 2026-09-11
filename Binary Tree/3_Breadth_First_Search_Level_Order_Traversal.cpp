@@ -36,6 +36,14 @@ vector<vector<int>>levelOrderTravensal(struct Node*root)
 }
 int main() {
 	// your code goes here
+    //     1       level 1
+    //   2   3     level 2
+    // 4  5  6  7  level 3
+    
+    // from left to right
+    // 1 2 3 4 5 6 7
+
+    // TC->O(N) SC->O(N)
 	struct Node*root=new Node(1);
 	
 	root->left=new Node(2);

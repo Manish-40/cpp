@@ -11,45 +11,48 @@ struct Node
         left=right=NULL;
     }
 };
-vector<int>IterativeInorderTravesral(struct Node*root)
+vector<int>IterativeInorderTraversal(Node*root)
 {
-    vector<int>ans;    
-    if(root==NULL) return ans;
-    stack<struct Node*>s;
-    s.push(root);
-    while(!s.empty())
+    stack<Node*>st;
+    Node*node=root;
+    vector<int>ans;
+    while(true)
     {
-            struct Node*node=s.top();
-            s.pop();
-            if(node->right!=NULL)
-            {
-                s.push(node->right);
-            }
+        if(node!=NULL)
+        {
+            st.push(node);
+            node=node->left;
+        }
+        else
+        {
+            if(st.empty()==true) break;
+            node=st.top();
+            st.pop();
             ans.push_back(node->data);
-            if(node->left!=NULL)
-            {
-                s.push(node->left);
-            }
+            node=node->right;
+        }
     }
     return ans;
 }
 int main() {
 	// your code goes here
+    //  TC->O(N) SC->O(N)
 	struct Node*root=new Node(1);
 	
 	root->left=new Node(2);
-	root->right=new Node(7);
+	root->right=new Node(3);
 	
-	root->left->left=new Node(3);
-	root->left->right=new Node(4);
-	root->left->right->left=new Node(5);
-	root->left->right->right=new Node(6);
+	root->left->left=new Node(4);
+	root->left->right=new Node(5);
+	root->left->right->left=new Node(6);
+	root->left->right->right=new Node(7);
 	
+	vector<int>a=IterativeInorderTraversal(root);
 	
-	vector<int>ans=IterativeInorderTravesral(root);
 	int i;
-	for(i=0;i<ans.size();i++)
+	for(i=0;i<a.size();i++)
 	{
-	    cout<<ans[i]<<endl;
+	    cout<<a[i]<<endl;
 	}
+	
 }
