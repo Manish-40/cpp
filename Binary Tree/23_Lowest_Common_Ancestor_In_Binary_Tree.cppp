@@ -1,0 +1,94 @@
+#include <bits/stdc++.h>
+using namespace std;
+struct Node
+{
+    int data;
+    Node*left;
+    Node*right;
+    Node(int val)
+    {
+        data=val;
+        left=right=NULL;
+    }
+};
+Node*LowestCommonAncestor(Node*root,Node*p,Node*q)
+{
+    if(root==NULL || root==p ||root==q)
+    {
+        return root;
+    }
+    
+    Node*left=LowestCommonAncestor(root->left,p,q);
+    Node*right=LowestCommonAncestor(root->right,p,q);
+    
+    if(left==NULL)
+    {
+        return right;
+    }
+    
+    else if(right==NULL)
+    {
+        return left;
+    }
+    
+    else //both left and right are null, we found our result
+    {
+        return root;
+    }
+}
+int main() {
+	// your code goes here
+	Node*root=new Node(1);
+	
+	root->left=new Node(2);
+	root->right=new Node(3);
+	
+	root->left->left=new Node(4);
+	root->left->right=new Node(5);
+	
+	root->left->right->left=new Node(6);
+	root->left->right->right=new Node(7);
+	
+	root->right->right=new Node(9);
+	root->right->left=new Node(8);
+	
+	Node*p=root->left->left;
+	Node*q=root->left->right;
+	Node*node=LowestCommonAncestor(root,p,q);
+	
+	
+// 	this is traversal of node after finding LowestCommonAncestor
+	queue<Node*>qu;
+	qu.push(node);
+	
+	vector<vector<int>>ans;
+	
+	while(!qu.empty())
+	{
+	    int i;
+	    int n=qu.size();
+	    vector<int>ds;
+	    for(i=0;i<n;i++)
+	    {
+	        Node*r=qu.front();
+	        qu.pop();
+	        
+	        if(r->left!=NULL) qu.push(r->left);
+	        if(r->right!=NULL) qu.push(r->right);
+	        
+	        ds.push_back(r->data);
+	    }
+	    ans.push_back(ds);
+	}
+	
+	int i;
+	int j;
+	for(i=0;i<ans.size();i++)
+	{
+	    for(j=0;j<ans[i].size();j++)
+	    {
+	        cout<<ans[i][j]<<" ";
+	    }
+	    cout<<endl;
+	}
+}
