@@ -15,6 +15,7 @@ void f(int i,int n,int target, vector<int>&arr, vector<int>&array, vector<vector
     {
         array.push_back(arr[i]);
         f(i,n,target-arr[i],arr,array,ans);
+		
         array.pop_back();
     }
     
